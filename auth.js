@@ -7,6 +7,13 @@
   const resetButton = $("resetButton");
   const message = $("message");
   const submitButton = $("submitButton");
+  const resendButton = document.createElement("button");
+  resendButton.type = "button";
+  resendButton.className = "text-button";
+  resendButton.textContent = "Resend confirmation email";
+  resendButton.hidden = true;
+  resetButton.insertAdjacentElement("afterend", resendButton);
+
   let mode = "login";
   let client = null;
 
@@ -29,6 +36,7 @@
     $("password").autocomplete = signup ? "new-password" : "current-password";
     confirmRow.hidden = !signup;
     resetButton.hidden = signup;
+    resendButton.hidden = !signup;
     clearMessage();
   }
   function setBusy(busy) {
@@ -96,6 +104,27 @@
       showMessage(error.message || "Something went wrong. Please try again.", "error");
     } finally {
       setBusy(false);
+    }
+  });
+
+  resendButton.addEventListener("click", async () => {
+    clearMessage();
+    if (!client) return showMessage("Configure Supabase first using README.md.", "error");
+    const email = $("email").value.trim();
+    if (!email) return showMessage("Enter the email address you used to register first.", "error");
+    try {
+      resendButton.disabled = true;
+      const { error } = await client.auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) throw error;
+      showMessage("A new confirmation email has been requested. Check your inbox and Spam folder.");
+    } catch (error) {
+      showMessage(error.message || "Could not resend the confirmation email. Please wait a little and try again.", "error");
+    } finally {
+      resendButton.disabled = false;
     }
   });
 
