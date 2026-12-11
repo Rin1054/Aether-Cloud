@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>Aether Cloud — Cloud Gaming</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">A</span><span>AETHER<span class="brand-muted"> CLOUD</span></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <a class="nav-link active" href="#home" data-page="home"><span>⌂</span> Overview</a>
+        <a class="nav-link" href="#library" data-page="library"><span>▦</span> Game library</a>
+        <a class="nav-link" href="#servers" data-page="servers"><span>▤</span> Servers</a>
+        <a class="nav-link" href="#account" data-page="account"><span>◎</span> Account</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-dot"></div>
+        <div><b>Frontend online</b><small>Streaming not connected</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">AETHER CLOUD <span>/</span> <b id="pageName">Overview</b></div>
+        <div class="top-actions"><span class="free-pill">FREE BUILD</span><div class="avatar">AC</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> YOUR PERSONAL GAME STREAMING HUB</div>
+            <h1>Play beyond<br><em>your hardware.</em></h1>
+            <p>One library. Multiple servers. Play from your browser or Android device when a compatible game server is connected.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#library">Explore library <span>↗</span></a>
+              <a class="button secondary" href="#servers">Configure a server</a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orb orb-one"></div><div class="orb orb-two"></div>
+            <div class="screen-card"><div class="screen-top"><i></i><i></i><i></i><span>REMOTE SESSION</span></div><div class="screen-grid"><b>AE</b><span>STREAM<br>READY</span></div><div class="screen-line"></div></div>
+            <div class="floating-chip chip-a">⌁ LOW LATENCY</div><div class="floating-chip chip-b">▣ MULTI DEVICE</div>
+          </div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">CONTROL CENTER</div><h2>Your gaming space</h2></div><span class="muted">BUILD 0.1.0</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon">▦</span><small>LIBRARY</small><strong id="gameCount">3</strong><span class="muted">Starter entries</span></article>
+          <article class="stat-card"><span class="stat-icon">▤</span><small>AVAILABLE SERVERS</small><strong id="serverCount">0</strong><span class="muted">No server connected yet</span></article>
+          <article class="stat-card"><span class="stat-icon">◉</span><small>ACTIVE SESSIONS</small><strong>0</strong><span class="muted">No session running</span></article>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">GET STARTED</div><h2>Set up your first stream</h2></div></div>
+        <div class="setup-grid">
+          <article class="setup-card"><div class="step">01</div><h3>Add a game server</h3><p>Connect a PC running a compatible streaming host such as Sunshine.</p><a href="#servers">Open server settings →</a></article>
+          <article class="setup-card"><div class="step">02</div><h3>Check connectivity</h3><p>Verify that your browser or Android client can reach the streaming host securely.</p><a href="#servers">View connection guide →</a></article>
+          <article class="setup-card"><div class="step">03</div><h3>Start a real session</h3><p>Play becomes available only after a working streaming integration is configured.</p><a href="#library">View game library →</a></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-library">
+        <div class="page-intro"><div class="eyebrow">YOUR COLLECTION</div><h1>Game library</h1><p>Starter catalogue for the platform. These are catalogue examples, not playable cloud sessions yet.</p></div>
+        <div class="toolbar"><input id="gameSearch" type="search" placeholder="Search games…" aria-label="Search games"><span class="muted">3 catalogue entries</span></div>
+        <div class="game-grid" id="gameGrid">
+          <article class="game-card" data-search="aperture demo puzzle"><div class="game-cover cover-purple"><span>PUZZLE / DEMO</span><b>APERTURE<br>RUN</b><small>01</small></div><div class="game-info"><div><h3>Aperture Run</h3><p>Demo catalogue entry</p></div><button class="play-button" disabled title="Connect a server first">Server needed</button></div></article>
+          <article class="game-card" data-search="neon drift racing demo"><div class="game-cover cover-blue"><span>RACING / DEMO</span><b>NEON<br>DRIFT</b><small>02</small></div><div class="game-info"><div><h3>Neon Drift</h3><p>Demo catalogue entry</p></div><button class="play-button" disabled title="Connect a server first">Server needed</button></div></article>
+          <article class="game-card" data-search="pixel realm retro demo"><div class="game-cover cover-orange"><span>RETRO / DEMO</span><b>PIXEL<br>REALM</b><small>03</small></div><div class="game-info"><div><h3>Pixel Realm</h3><p>Demo catalogue entry</p></div><button class="play-button" disabled title="Connect a server first">Server needed</button></div></article>
+        </div>
+        <div class="notice"><b>Why are Play buttons disabled?</b><span>We have not connected a streaming server yet. This avoids pretending a game is playable when no real session can start.</span></div>
+      </section>
+
+      <section class="page" id="page-servers">
+        <div class="page-intro"><div class="eyebrow">INFRASTRUCTURE</div><h1>Servers</h1><p>Choose where games will run. The first milestone is connecting a PC you control.</p></div>
+        <div class="server-grid">
+          <article class="server-card"><div class="server-head"><span class="server-symbol">⌂</span><span class="state-pill offline">NOT CONNECTED</span></div><h2>Own server</h2><p>A computer you control, running Sunshine or another compatible host.</p><ul><li>Best first step for a free prototype</li><li>Requires a PC that can run the game</li><li>Internet access needs secure networking</li></ul><button class="button primary full" id="ownGuide">View setup guide</button></article>
+          <article class="server-card"><div class="server-head"><span class="server-symbol">☁</span><span class="state-pill pending">PLANNED</span></div><h2>Cloud server</h2><p>A rented or eligible free-tier cloud machine with a suitable GPU.</p><ul><li>Can support remote access</li><li>GPU availability varies by provider</li><li>Free GPU capacity is not guaranteed</li></ul><button class="button secondary full" id="cloudGuide">View cloud requirements</button></article>
+        </div>
+        <div class="guide-panel" id="guidePanel" hidden><button class="close-guide" id="closeGuide" aria-label="Close">×</button><div class="eyebrow">SETUP NOTES</div><h3 id="guideTitle">Setup guide</h3><div id="guideText"></div></div>
+      </section>
+
+      <section class="page" id="page-account">
+        <div class="page-intro"><div class="eyebrow">PREFERENCES</div><h1>Account & settings</h1><p>Local prototype settings. Authentication will be added with the backend phase.</p></div>
+        <div class="settings-card"><div><b>Platform mode</b><p>Browser dashboard preview</p></div><span class="state-pill online">ACTIVE</span></div>
+        <div class="settings-card"><div><b>Account system</b><p>Not configured — no personal data is collected by this prototype.</p></div><span class="state-pill pending">PLANNED</span></div>
+        <div class="settings-card"><div><b>Streaming connection</b><p>No host configured yet.</p></div><span class="state-pill offline">OFFLINE</span></div>
+      </section>
+
+      <footer><span>© 2026 AETHER CLOUD · OPEN-SOURCE BASED PROJECT</span><span>BUILT FOR THE NEXT SESSION <b>✦</b></span></footer>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
